@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Skill Exchange | Register</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      width: 320px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #16a34a;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #15803d;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .link a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .error {
+      color: red;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Create Account</h2>
+
+  <div class="error" id="error"></div>
+
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button id="registerBtn">Register</button>
+
+  <div class="link">
+    <a href="login.html">Already have an account?</a>
+  </div>
+</div>
+
+<!-- Firebase SDK and your JS -->
+<script type="module">
+  // Import Firebase Auth functions
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  // Your Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyBIZg8Zzg6cnRDyz7w613fO-JECsIvXPr8",
+  authDomain: "skill-exchange-platform-111ee.firebaseapp.com",
+  projectId: "skill-exchange-platform-111ee",
+  storageBucket: "skill-exchange-platform-111ee.firebasestorage.app",
+  messagingSenderId: "435942558372",
+  appId: "1:435942558372:web:9b1b34d9a5130a0673f431",
+  measurementId: "G-R0S334XCFP"
+
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // Register button click
+  const registerBtn = document.getElementById("registerBtn");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const errorDiv = document.getElementById("error");
+
+  registerBtn.addEventListener("click", () => {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    if (!email || !password) {
+      errorDiv.textContent = "Please enter both email and password!";
+      return;
+    }
+
+    errorDiv.textContent = ""; // clear previous errors
+    registerBtn.disabled = true; // prevent double clicks
+    registerBtn.textContent = "Registering...";
+
+    createUserWithEmailAndPassword(auth, email, password)
+      .then(() => {
+        window.location.href = "skills.html"; // redirect on success
+      })
+      .catch(err => {
+        errorDiv.textContent = err.message; // show Firebase error
+      })
+      .finally(() => {
+        registerBtn.disabled = false;
+        registerBtn.textContent = "Register";
+      });
+  });
+</script>
+
+</body>
+</html>

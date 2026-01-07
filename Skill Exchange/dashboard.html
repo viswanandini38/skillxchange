@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillXchange | Community Peer Learning</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .grid-bg { background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 30px 30px; }
+        .glow-effect { box-shadow: 0 0 50px -12px rgba(59, 130, 246, 0.5); }
+        [v-cloak] { display: none; }
+        html { scroll-behavior: smooth; }
+       /* Page fade animation */
+.page-enter {
+    animation: fadeSlide 0.6s ease forwards;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card hover animation */
+.card-animate {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.card-animate:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 60px -15px rgba(59, 130, 246, 0.4);
+}
+
+/* Button press animation */
+.btn-press {
+    transition: transform 0.15s ease;
+}
+.btn-press:active {
+    transform: scale(0.96);
+}
+/* Gradient text for headings */
+.text-glow {
+    background: linear-gradient(90deg, #3b82f6, #06b6d4, #facc15, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 3s ease infinite;
+}
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Section backgrounds with gradient overlays */
+#benefits {
+    background: linear-gradient(135deg, #1e293b, #111827);
+}
+#how {
+    background: linear-gradient(135deg, #000000, #1f2937);
+}
+#about {
+    background: linear-gradient(135deg, #111827, #1e293b);
+}
+
+/* Card hover glow effect */
+.grid div:hover {
+    background: linear-gradient(145deg, rgba(59,130,246,0.2), rgba(245,158,11,0.2));
+    border-color: #3b82f6;
+    box-shadow: 0 20px 40px -10px rgba(59,130,246,0.5), 0 10px 20px -10px rgba(245,158,11,0.3);
+}
+
+/* Mentor cards gradient header */
+.group:hover h4 {
+    background: linear-gradient(90deg, #f472b6, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Button gradient hover */
+button.bg-blue-600:hover {
+    background: linear-gradient(90deg, #3b82f6, #06b6d4, #f472b6);
+    color: white;
+}
+
+/* Input focus glow */
+input:focus {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+/* Small sparkle animations for badges */
+/* Add sparkle/hover effect to badges */
+span.skill-badge, span.lang-badge {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+span.skill-badge::after,
+span.lang-badge::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    opacity: 0;
+    transform: rotate(45deg);
+    transition: opacity 0.3s ease, transform 0.5s ease;
+    pointer-events: none;
+}
+
+span.skill-badge:hover::after,
+span.lang-badge:hover::after {
+    opacity: 1;
+    transform: rotate(45deg) translate(10%, 10%);
+}
+
+
+/* Smooth floating animation for hero section highlight */
+h2 span.text-glow {
+    display: inline-block;
+    animation: floatGlow 3s ease-in-out infinite alternate;
+}
+@keyframes floatGlow {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-8px); }
+}
+
+/* Footer sparkle (if needed) */
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle at 25% 25%, rgba(59,130,246,0.1) 0%, transparent 70%),
+                radial-gradient(circle at 75% 75%, rgba(245,158,11,0.1) 0%, transparent 70%);
+    z-index: -1;
+    animation: moveBg 20s linear infinite;
+}
+@keyframes moveBg {
+    0% { background-position: 0 0, 100% 100%; }
+    50% { background-position: 100% 0, 0 100%; }
+    100% { background-position: 0 0, 100% 100%; }
+}
+/* Animated gradient text */
+.gradient-text {
+    background: linear-gradient(90deg, #3b82f6, #06b6d4, #facc15, #f472b6, #3b82f6);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 5s linear infinite, floatText 3s ease-in-out infinite alternate;
+}
+
+/* Slide gradient */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Gentle vertical float */
+@keyframes floatText {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-8px); }
+}
+
+        
+    </style>
+</head>
+<body class="bg-black text-white font-sans grid-bg">
+
+<div id="app" v-cloak>
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tighter cursor-pointer" @click="currentPage = 'landing'">SkillXchange</h1>
+            <div class="flex items-center space-x-6">
+                <div v-if="isLoggedIn" class="hidden md:flex space-x-6 mr-4">
+                    <button @click="currentPage = 'dashboard'" class="text-sm font-bold hover:text-blue-400 transition">Find Mentors</button>
+                    <button @click="currentPage = 'profile'" class="text-sm font-bold hover:text-blue-400 transition">My Profile</button>
+                </div>
+                <div v-else class="hidden md:flex space-x-8 text-sm text-gray-400 mr-6">
+                    <a href="#benefits" class="hover:text-white transition">Benefits</a>
+                    <a href="#how" class="hover:text-white transition">How it works</a>
+                    <a href="#about" class="hover:text-white transition">About us</a>
+                </div>
+                <button v-if="isLoggedIn" @click="handleLogout" class="bg-red-500/10 border border-red-500 text-red-500 px-6 py-2 rounded-full font-bold text-sm">Logout</button>
+                <div v-else class="flex space-x-4">
+                    <button @click="currentPage = 'login'" class="text-sm font-bold hover:text-blue-400 transition">Login</button>
+                    <button @click="currentPage = 'register'" class="bg-blue-600 px-6 py-2 rounded-full font-bold text-sm hover:bg-blue-700 transition">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div v-if="currentPage === 'landing'" class="relative pt-20">
+        <section class="min-h-[85vh] flex flex-col items-center justify-center text-center px-6">
+            <span class="bg-blue-500/10 text-blue-400 text-[10px] px-4 py-1 rounded-full border border-blue-500/20 mb-6 font-black uppercase tracking-widest">Global Peer-to-Peer Learning</span>
+            <h2 class="text-5xl md:text-7xl font-bold mb-6 max-w-4xl leading-[1.1] gradient-text">
+    Exchange skills <br> <span class="gradient-text">grow together</span>
+</h2>
+
+            <p class="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">
+                Stop paying for one-way content. Connect with peers to share expertise through mutual exchange.
+            </p>
+        </section>
+
+        <section id="benefits" class="py-24 bg-zinc-950 border-t border-white/5">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-blue-500 font-bold mb-4 uppercase text-sm tracking-widest">Benefits</h3>
+                <h2 class="text-4xl font-bold mb-12 italic">Why Choose SkillXchange?</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-8 bg-white/5 border border-white/10 rounded-3xl hover:border-blue-500/50 transition">
+                        <i class="fas fa-hand-holding-usd text-blue-500 text-3xl mb-6"></i>
+                        <h4 class="text-xl font-bold mb-4">Cost Effective</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Trade skills instead of money. Mutual sharing makes learning accessible to everyone by removing financial barriers.</p>
+                    </div>
+                    <div class="p-8 bg-white/5 border border-white/10 rounded-3xl hover:border-blue-500/50 transition">
+                        <i class="fas fa-users text-blue-500 text-3xl mb-6"></i>
+                        <h4 class="text-xl font-bold mb-4">Peer Collaboration</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Connect directly with experts in your community. Collaborative learning fosters deeper understanding than passive consumption.</p>
+                    </div>
+                    <div class="p-8 bg-white/5 border border-white/10 rounded-3xl hover:border-blue-500/50 transition">
+                        <i class="fas fa-certificate text-blue-500 text-3xl mb-6"></i>
+                        <h4 class="text-xl font-bold mb-4">Skill Portfolio</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Build a verified portfolio of skills you have taught and learned, established through trusted community ratings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how" class="py-24 bg-black border-t border-white/5">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-blue-500 font-bold mb-4 uppercase text-sm tracking-widest">Workflow</h3>
+                <h2 class="text-4xl font-bold italic mb-16 text-white">How it Works</h2>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div v-for="(step, i) in steps" :key="i" class="relative">
+                        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg shadow-blue-500/20 italic">{{i + 1}}</div>
+                        <h4 class="font-bold text-lg mb-2">{{step.title}}</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">{{step.desc}}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-24 bg-zinc-950 border-t border-white/5">
+            <div class="container mx-auto px-6 text-center max-w-3xl">
+                <h3 class="text-blue-500 font-bold mb-4 uppercase text-sm tracking-widest">About Us</h3>
+                <h2 class="text-4xl font-bold mb-6 italic">Empowering Peer Knowledge</h2>
+                <p class="text-gray-400 text-lg leading-relaxed mb-10">
+                    SkillXchange is a community-driven platform designed to connect people through knowledge exchange. By leveraging the expertise within local communities, we foster a structured learning ecosystem that is accessible, practical, and collaborative.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span v-for="tech in ['Google Firebase', 'Cloud Firestore', 'Secure Auth']" class="bg-white/5 border border-white/10 px-6 py-2 rounded-xl text-xs font-bold text-blue-500 tracking-widest uppercase">
+                        {{tech}}
+                    </span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div v-if="currentPage === 'login' || currentPage === 'register'" class="min-h-screen flex items-center justify-center p-6 bg-black">
+        <div class="bg-zinc-900 p-10 rounded-[2.5rem] border border-white/10 shadow-2xl w-full max-w-md relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 blur-[50px] rounded-full"></div>
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold mb-2">{{ currentPage === 'login' ? 'Welcome Back' : 'Create Account' }}</h2>
+                <p class="text-gray-500 text-sm italic">Securely managed via Google Firebase</p>
+            </div>
+            <form @submit.prevent="handleAuth" class="space-y-4">
+                <input v-model="email" type="email" placeholder="Email Address" required class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-blue-500 transition">
+                <input v-model="password" type="password" placeholder="Password" required class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-blue-500 transition">
+                <button type="submit" class="w-full bg-blue-600 py-4 rounded-2xl font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-700 transition mt-4">
+                    {{ currentPage === 'login' ? 'Sign In' : 'Join SkillXchange' }}
+                </button>
+            </form>
+            <div class="mt-8 text-center text-sm text-gray-500">
+                <span v-if="currentPage === 'login'">New to SkillXchange? <a @click="currentPage = 'register'" class="text-blue-500 font-bold cursor-pointer hover:underline transition">Register Now</a></span>
+                <span v-else>Already a member? <a @click="currentPage = 'login'" class="text-blue-500 font-bold cursor-pointer hover:underline transition">Sign In</a></span>
+                <button @click="currentPage = 'landing'" class="block w-full mt-6 opacity-50 hover:opacity-100 transition text-xs">← Back to home</button>
+            </div>
+        </div>
+    </div>
+
+    <div v-if="currentPage === 'dashboard'" class="min-h-screen pt-24 px-6 pb-20">
+        <div class="container mx-auto">
+            <header class="text-center mb-12">
+                <h1 class="text-4xl font-bold italic mb-3">Hello, {{ userName }}</h1>
+                <p class="text-gray-400">Discover mentors in the global community to learn the skills you need.</p>
+            </header>
+
+            <div class="relative mb-12 max-w-2xl mx-auto">
+                <i class="fas fa-search absolute left-6 top-5 text-gray-400"></i>
+                <input v-model="search" type="text" placeholder="Search by skill, name, or language..." 
+                       class="w-full bg-zinc-900 border border-white/10 p-5 pl-16 rounded-[2rem] outline-none focus:border-blue-500 transition shadow-2xl">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div v-for="m in filteredMentors" :key="m.id" class="bg-zinc-900 p-8 rounded-[2.5rem] border border-white/10 hover:border-blue-500 transition-all shadow-xl group">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img :src="m.avatar" class="w-16 h-16 rounded-3xl border border-white/10 shadow-lg object-cover">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1 group-hover:text-blue-400 transition">{{ m.user }}</h4>
+                            <p class="text-xs text-blue-500 font-black uppercase tracking-tighter">{{ m.category }}</p>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase mb-2 italic">Expertise</p>
+                        <p class="text-sm font-semibold text-gray-300 leading-relaxed">{{ m.title }}</p>
+                    </div>
+                    <div class="mb-8">
+                        <p class="text-xs font-bold text-gray-500 uppercase mb-2 italic">Instructional Languages</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span v-for="lang in m.languages" :key="lang" class="text-[10px] font-black bg-blue-500/10 text-blue-500 px-3 py-1 rounded-lg border border-blue-500/20">
+                                {{ lang }}
+                            </span>
+                        </div>
+                    </div>
+                    <button @click="sendRequest(m)" :disabled="m.requestSent"
+                            class="w-full py-4 border rounded-2xl text-xs font-bold transition flex items-center justify-center gap-2"
+                            :class="m.requestSent ? 'bg-green-600/20 border-green-600 text-green-500' : 'bg-white/5 border-white/10 hover:bg-blue-600 hover:border-blue-600'">
+                        <i v-if="m.requestSent" class="fas fa-check"></i>
+                        {{ m.requestSent ? 'Request Sent' : 'Request Exchange' }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div v-if="currentPage === 'profile'" class="min-h-screen pt-24 px-6">
+        <div class="container mx-auto max-w-2xl">
+            <div class="bg-zinc-900 p-10 rounded-[2.5rem] border border-white/10 shadow-2xl">
+                <h2 class="text-3xl font-bold mb-8 italic">My Profile</h2>
+                <div class="space-y-8">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-4 tracking-widest">Languages I Know</label>
+                        <div class="flex flex-wrap gap-3 mb-4">
+                            <span v-for="(lang, index) in myProfile.languages" :key="index" class="bg-blue-600 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-3 shadow-md shadow-blue-600/10">
+                                {{ lang }}
+                                <button @click="removeMyLanguage(index)" class="text-white/50 hover:text-white transition">&times;</button>
+                            </span>
+                        </div>
+                        <div class="flex gap-2">
+                            <input v-model="newLangInput" @keyup.enter="addMyLanguage" placeholder="Add language..." class="flex-1 bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-blue-500 transition">
+                            <button @click="addMyLanguage" class="bg-blue-600 px-6 rounded-2xl font-bold hover:bg-blue-700 transition">Add</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-4 tracking-widest">Skills I Can Teach</label>
+                        <div class="flex flex-wrap gap-3 mb-4">
+                            <span v-for="(skill, index) in myProfile.skills" :key="index" class="bg-zinc-800 px-4 py-2 rounded-xl text-sm font-bold border border-white/10">
+                                {{ skill }}
+                                <button @click="removeMySkill(index)" class="ml-3 text-red-500 hover:text-red-400 transition">&times;</button>
+                            </span>
+                        </div>
+                        <div class="flex gap-2">
+                            <input v-model="newSkillInput" @keyup.enter="addMySkill" placeholder="Add skill..." class="flex-1 bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-blue-500 transition">
+                            <button @click="addMySkill" class="bg-zinc-800 border border-white/10 px-6 rounded-2xl font-bold hover:bg-white/10 transition">List</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBIZg8Zzg6cnRDyz7w613fO-JECsIvXPr8",
+    authDomain: "skill-exchange-platform-111ee.firebaseapp.com",
+    projectId: "skill-exchange-platform-111ee",
+    storageBucket: "skill-exchange-platform-111ee.firebasestorage.app",
+    messagingSenderId: "435942558372",
+    appId: "1:435942558372:web:9b1b34d9a5130a0673f431"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const { createApp } = Vue;
+
+createApp({
+    data() {
+        return {
+            currentPage: 'landing',
+            isLoggedIn: false,
+            email: '',
+            password: '',
+            userName: '',
+            search: '',
+            newLangInput: '',
+            newSkillInput: '',
+            steps: [
+                { title: 'Register', desc: 'Securely create your account via Firebase authentication.' },
+                { title: 'Profile', desc: 'List the skills you possess and the languages you know.' },
+                { title: 'Find', desc: 'Search for mentors in our global community matching your needs.' },
+                { title: 'Exchange', desc: 'Send a request and start learning through collaborative interaction.' }
+            ],
+            myProfile: { languages: ['English'], skills: [] },
+            mentors: [
+                { id: 1, user: 'Amit Sharma', title: 'Python & Data Analysis', languages: ['English', 'Hindi'], category: 'TECH', avatar: 'https://i.pravatar.cc/150?u=amit', requestSent: false },
+                { id: 2, user: 'V. Chandrika', title: 'UI/UX Design Systems', languages: ['English', 'Telugu'], category: 'DESIGN', avatar: 'https://i.pravatar.cc/150?u=chan', requestSent: false },
+                { id: 3, user: 'Sarah J.', title: 'Digital Marketing & SEO', languages: ['English'], category: 'BUSINESS', avatar: 'https://i.pravatar.cc/150?u=sarah', requestSent: false },
+                { id: 4, user: 'Julien B.', title: 'Conversational French', languages: ['French', 'English'], category: 'LANG', avatar: 'https://i.pravatar.cc/150?u=4', requestSent: false },
+                { id: 5, user: 'Priya Das', title: 'Yoga & Wellness', languages: ['Hindi', 'English'], category: 'LIFE', avatar: 'https://i.pravatar.cc/150?u=5', requestSent: false },
+                { id: 6, user: 'Carlos R.', title: 'Acoustic Guitar Basics', languages: ['Spanish', 'English'], category: 'ART', avatar: 'https://i.pravatar.cc/150?u=6', requestSent: false },
+                { id: 7, user: 'Emma Watson', title: 'Public Speaking', languages: ['English'], category: 'SOFT', avatar: 'https://i.pravatar.cc/150?u=7', requestSent: false },
+                { id: 8, user: 'Sanjay G.', title: 'Java & Spring Boot', languages: ['English', 'Hindi'], category: 'TECH', avatar: 'https://i.pravatar.cc/150?u=8', requestSent: false },
+                { id: 9, user: 'Maria Garcia', title: 'Cooking: Italian', languages: ['English', 'Italian'], category: 'LIFE', avatar: 'https://i.pravatar.cc/150?u=9', requestSent: false },
+                { id: 10, user: 'Chen Lee', title: 'Mandarin Basics', languages: ['Mandarin', 'English'], category: 'LANG', avatar: 'https://i.pravatar.cc/150?u=10', requestSent: false }
+
+            ]
+        }
+    },
+    computed: {
+        filteredMentors() {
+            const q = this.search.toLowerCase();
+            return this.mentors.filter(m => m.title.toLowerCase().includes(q) || m.user.toLowerCase().includes(q) || m.languages.some(l => l.toLowerCase().includes(q)));
+        }
+    },
+    methods: {
+        async handleAuth() {
+            try {
+                if (this.currentPage === 'login') {
+                    await signInWithEmailAndPassword(auth, this.email, this.password);
+                    alert("Login Successful!");
+                } else {
+                    await createUserWithEmailAndPassword(auth, this.email, this.password);
+                    alert("Account Registered!");
+                }
+            } catch (error) { alert("Auth Error: " + error.message); }
+        },
+        async handleLogout() { await signOut(auth); this.isLoggedIn = false; this.currentPage = 'landing'; },
+        sendRequest(mentor) {
+            const hasLangMatch = mentor.languages.some(lang => this.myProfile.languages.includes(lang));
+            if (!hasLangMatch) { alert(`Language Mismatch: You and ${mentor.user} do not share a common instructional language. Update your profile!`); return; }
+            alert(`Request sent to ${mentor.user}! Matches found. Start learning together.`);
+            mentor.requestSent = true;
+        },
+    
+        addMyLanguage() { if (this.newLangInput && !this.myProfile.languages.includes(this.newLangInput)) { this.myProfile.languages.push(this.newLangInput); this.newLangInput = ''; } },
+        removeMyLanguage(index) { this.myProfile.languages.splice(index, 1); },
+        addMySkill() { if (this.newSkillInput && !this.myProfile.skills.includes(this.newSkillInput)) { this.myProfile.skills.push(this.newSkillInput); this.newSkillInput = ''; } },
+        removeMySkill(index) { this.myProfile.skills.splice(index, 1); }
+        
+    },
+    mounted() {
+        onAuthStateChanged(auth, user => {
+            if (user) {
+                this.isLoggedIn = true;
+                this.userName = user.email.split('@')[0];
+                this.currentPage = 'dashboard';
+            } else { this.isLoggedIn = false; }
+        });
+    }
+}).mount('#app');
+// Auto add animations without touching HTML
+const observer = new MutationObserver(() => {
+    document.querySelectorAll(
+        "section, .bg-zinc-900, .container"
+    ).forEach(el => {
+        el.classList.add("page-enter");
+    });
+
+    document.querySelectorAll(
+        ".bg-zinc-900, .group"
+    ).forEach(el => {
+        el.classList.add("card-animate");
+    });
+
+    document.querySelectorAll("button").forEach(btn => {
+        btn.classList.add("btn-press");
+    });
+});
+
+observer.observe(document.getElementById("app"), {
+    childList: true,
+    subtree: true
+});
+
+</script>
+</body>
+</html>

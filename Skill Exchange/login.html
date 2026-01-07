@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      width: 300px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 12px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Login</h2>
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- Firebase CDN -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+<script>
+  var firebaseConfig = {
+		  apiKey: "AIzaSyBIZg8Zzg6cnRDyz7w613fO-JECsIvXPr8",
+		  authDomain: "skill-exchange-platform-111ee.firebaseapp.com",
+		  projectId: "skill-exchange-platform-111ee",
+  };
+
+  firebase.initializeApp(firebaseConfig);
+
+  function login() {
+    firebase.auth()
+      .signInWithEmailAndPassword(email.value, password.value)
+      .then(() => {
+        alert("Login successful");
+        window.location.href = "skills.html";
+      })
+      .catch(err => alert(err.message));
+  }
+</script>
+
+</body>
+</html>
